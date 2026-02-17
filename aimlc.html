@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Learnova Courses</title>
+
+<style>
+body{
+background: radial-gradient(circle at top,#2b1d55,#0b071a);
+color:white;
+font-family:Segoe UI;
+display:flex;
+justify-content:center;
+padding:40px;
+}
+
+.card{
+width:900px;
+padding:50px;
+border-radius:28px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(18px);
+box-shadow:0 0 60px rgba(124,74,255,0.4);
+}
+
+h1{color:#caa8ff;margin-bottom:20px}
+
+select{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#241a52;
+color:white;
+font-size:16px;
+}
+
+.section{
+background:#1b1440;
+padding:20px;
+border-radius:14px;
+margin-top:18px;
+line-height:1.7;
+}
+
+a{color:#caa8ff;text-decoration:none}
+a:hover{text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>📚 Learnova Course Guide</h1>
+
+<select onchange="showCourse(this.value)">
+<option value="">-- Select Course --</option>
+<option value="python">Python</option>
+<option value="ml">Machine Learning</option>
+<option value="dl">Deep Learning</option>
+<option value="nlp">NLP</option>
+</select>
+
+<div id="content"></div>
+
+</div>
+
+<script>
+
+const data={
+
+/* PYTHON */
+python:`
+<h2 style="margin-top:20px;color:#caa8ff">🐍 Python Learning Guide</h2>
+
+<div class="section">
+<b>📜 History</b><br>
+Python was created by <b>Guido van Rossum</b> in 1991.  
+It was designed to be simple, readable, and powerful.  
+Today it is one of the most popular programming languages.
+</div>
+
+<div class="section">
+<b>💡 Introduction</b><br>
+Python is a high-level programming language used for:
+<ul style="margin-left:20px;margin-top:8px">
+<li>Web development</li>
+<li>AI & Machine Learning</li>
+<li>Data Science</li>
+<li>Automation scripts</li>
+</ul>
+Its syntax is simple, so beginners can learn it easily.
+</div>
+
+<div class="section">
+<b>🧠 Core Concepts</b><br>
+Variables, Data Types, Conditions, Loops, Functions, Libraries like NumPy, Pandas, TensorFlow.
+</div>
+
+<div class="section">
+<b>📊 Popularity & Usage</b><br>
+✔ Used by Google, Netflix, Instagram<br>
+✔ Around <b>30% of developers</b> use Python<br>
+✔ One of the <b>Top 3 languages worldwide</b><br>
+✔ Highest demand in AI & Data Science jobs
+</div>
+
+<div class="section">
+<b>🎥 Learn from Video</b><br>
+<a href="https://www.youtube.com/watch?v=_uQrJ0TkZlc" target="_blank">
+Python Full Course for Beginners
+</a>
+</div>
+
+<div class="section">
+<b>🌐 Practice Website</b><br>
+<a href="https://www.w3schools.com/python/" target="_blank">
+W3Schools Python Tutorial
+</a>
+</div>
+`,
+
+
+/* MACHINE LEARNING */
+ml:`
+<div class="section"><b>📜 History</b><br>
+Machine Learning evolved from statistics and AI research in the 1950s. It became popular with the rise of big data and computing power.
+</div>
+
+<div class="section"><b>💡 Introduction</b><br>
+ML allows computers to learn patterns from data and make predictions without explicit programming. It powers recommendation systems, fraud detection, and analytics.
+</div>
+
+<div class="section"><b>🧠 Concepts</b><br>
+Supervised learning, unsupervised learning, regression, classification, datasets, feature selection, model training.
+</div>
+
+<div class="section"><b>📊 Usage</b><br>
+Used in Netflix recommendations, Amazon suggestions, banking fraud detection, and search engines.
+</div>
+
+<div class="section"><b>🎥 Video</b><br>
+<a href="https://www.youtube.com/watch?v=Gv9_4yMHFhI" target="_blank">Machine Learning Basics</a>
+</div>
+
+<div class="section"><b>🌐 Practice</b><br>
+<a href="https://www.kaggle.com/learn" target="_blank">Kaggle ML Courses</a>
+</div>
+`,
+
+/* DEEP LEARNING */
+dl:`
+<div class="section"><b>📜 History</b><br>
+Deep Learning developed from neural network research in the 1980s but gained popularity after 2012 due to GPU computing.
+</div>
+
+<div class="section"><b>💡 Introduction</b><br>
+Deep Learning is a subset of ML that uses neural networks with many layers to solve complex problems like image recognition and speech AI.
+</div>
+
+<div class="section"><b>🧠 Concepts</b><br>
+Neural networks, CNN, RNN, activation functions, backpropagation, training datasets.
+</div>
+
+<div class="section"><b>📊 Usage</b><br>
+Used in self-driving cars, voice assistants, medical image analysis, and AI chat systems.
+</div>
+
+<div class="section"><b>🎥 Video</b><br>
+<a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank">Deep Learning Explained</a>
+</div>
+
+<div class="section"><b>🌐 Practice</b><br>
+<a href="https://www.tensorflow.org/tutorials" target="_blank">TensorFlow Tutorials</a>
+</div>
+`,
+
+/* NLP */
+nlp:`
+<div class="section"><b>📜 History</b><br>
+NLP started in the 1950s for machine translation research and expanded rapidly with AI development.
+</div>
+
+<div class="section"><b>💡 Introduction</b><br>
+Natural Language Processing helps computers understand human language, enabling chatbots, translators, and search engines.
+</div>
+
+<div class="section"><b>🧠 Concepts</b><br>
+Tokenization, sentiment analysis, text classification, language models, embeddings.
+</div>
+
+<div class="section"><b>📊 Usage</b><br>
+Used in ChatGPT, Google Translate, Siri, Alexa, and customer support bots.
+</div>
+
+<div class="section"><b>🎥 Video</b><br>
+<a href="https://www.youtube.com/watch?v=fOvTtapxa9c" target="_blank">NLP Explained</a>
+</div>
+
+<div class="section"><b>🌐 Practice</b><br>
+<a href="https://www.nltk.org/" target="_blank">NLTK Documentation</a>
+</div>
+`
+};
+
+function showCourse(c){
+document.getElementById("content").innerHTML=data[c]||"";
+}
+
+</script>
+
+</body>
+</html>

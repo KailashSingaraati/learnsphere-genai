@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnova AI Guide</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top,#2b1d55,#0b071a);
+color:white;
+}
+
+.card{
+width:820px;
+padding:60px;
+border-radius:32px;
+background: rgba(255,255,255,0.05);
+backdrop-filter: blur(18px);
+box-shadow:0 0 70px rgba(124,74,255,0.45);
+text-align:center;
+}
+
+.ai{
+font-size:30px;
+color:#caa8ff;
+margin-bottom:15px;
+}
+
+h2{margin-bottom:15px}
+
+select{
+width:100%;
+padding:16px;
+border:none;
+border-radius:14px;
+background:#241a52;
+color:white;
+margin-top:20px;
+font-size:16px;
+}
+
+.message{
+margin-top:30px;
+padding:25px;
+border-radius:18px;
+background:#1b1440;
+display:none;
+line-height:1.6;
+}
+
+button{
+margin-top:25px;
+padding:14px 30px;
+border:none;
+border-radius:14px;
+background:linear-gradient(145deg,#a64dff,#6b3cff);
+color:white;
+cursor:pointer;
+font-size:16px;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="ai">🤖 Learnova AI</div>
+
+<h2 id="welcome">Welcome Student</h2>
+<p>Select your branch and I will guide you</p>
+
+<select id="branch" onchange="guide()">
+<option value="">-- Select Branch --</option>
+<option value="cse">CSE</option>
+<option value="aiml">AIML</option>
+<option value="aids">AIDS</option>
+<option value="ece">ECE</option>
+<option value="it">IT</option>
+<option value="civil">CIVIL</option>
+<option value="mech">MECH</option>
+<option value="eee">EEE</option>
+</select>
+
+<div class="message" id="msg"></div>
+
+<button id="roadBtn" onclick="goRoad()">View Roadmap</button>
+
+</div>
+
+<script>
+
+/* username load */
+const name = localStorage.getItem("name") || "Student";
+document.getElementById("welcome").innerText =
+"Welcome " + name + " 👋";
+
+/* AI messages */
+const info={
+cse:"Great choice! CSE gives you strong programming, software, and tech industry opportunities.",
+aiml:"Excellent pick! AIML opens doors to AI, automation, and future tech careers.",
+aids:"Smart decision! Data Science helps you understand data and business insights.",
+ece:"Nice selection! ECE combines hardware + software skills.",
+it:"Good branch! IT focuses on networks, cloud, and system management.",
+civil:"Strong choice! Civil engineers shape infrastructure and cities.",
+mech:"Solid branch! Mechanical engineers work in design and manufacturing.",
+eee:"Powerful option! EEE deals with energy and automation."
+};
+
+/* SINGLE CORRECT FUNCTION */
+function guide(){
+const b=document.getElementById("branch").value;
+const box=document.getElementById("msg");
+const btn=document.getElementById("roadBtn");
+
+/* SAVE BRANCH */
+localStorage.setItem("branch", b);
+
+if(!b){
+box.style.display="none";
+btn.style.display="none";
+return;
+}
+
+/* SHOW MESSAGE */
+box.innerHTML=
+"<b>Learnova says:</b><br><br>"+
+info[b]+"<br><br>"+
+"✨ Good choice! I will now prepare your career roadmap.";
+
+box.style.display="block";
+btn.style.display="inline-block";
+}
+
+/* ROADMAP LINK */
+function goRoad(){
+window.location.href="roadmap.html";
+}
+
+</script>
+
+</body>
+</html>

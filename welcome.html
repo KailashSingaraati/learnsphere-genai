@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome - LearnSphere</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top,#2b1d55,#0b071a);
+color:white;
+overflow:hidden;
+}
+
+/* Glow background */
+body::before{
+content:"";
+position:absolute;
+width:600px;
+height:600px;
+background:radial-gradient(circle,#7b4dff55,transparent 70%);
+filter:blur(80px);
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+z-index:-2;
+}
+
+/* Glass card */
+.glass{
+position:relative;
+padding:60px 80px;
+border-radius:30px;
+background: rgba(255,255,255,0.05);
+backdrop-filter: blur(18px);
+box-shadow:
+0 0 40px rgba(124,74,255,0.35),
+inset 0 0 20px rgba(255,255,255,0.05);
+text-align:center;
+transition:0.4s;
+}
+
+/* Hover glow */
+.glass::before{
+content:"";
+position:absolute;
+inset:-3px;
+border-radius:32px;
+background:radial-gradient(circle at center,
+rgba(160,110,255,0.6),
+transparent 70%);
+opacity:0;
+transition:0.4s;
+z-index:-1;
+filter:blur(20px);
+}
+
+.glass:hover::before{opacity:1;}
+
+.glass:hover{
+box-shadow:
+0 0 70px rgba(140,90,255,0.8),
+inset 0 0 25px rgba(255,255,255,0.08);
+transform:translateY(-4px) scale(1.02);
+}
+
+h1{
+font-size:48px;
+font-weight:700;
+letter-spacing:1px;
+background:linear-gradient(90deg,#caa8ff,#7a4dff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+p{
+margin-top:15px;
+color:#cfc6ff;
+font-size:18px;
+}
+
+button{
+margin-top:35px;
+padding:14px 28px;
+border:none;
+border-radius:14px;
+background:linear-gradient(145deg,#a64dff,#6b3cff);
+color:white;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 0 25px rgba(124,74,255,0.5);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.07);
+box-shadow:0 0 40px rgba(140,90,255,0.9);
+}
+</style>
+</head>
+
+<body>
+
+<div class="glass">
+<h1>Welcome to LearnSphere</h1>
+<p>Your AI-powered learning journey begins here</p>
+
+<!-- BUTTON CONNECTED TO LOGIN PAGE -->
+<button onclick="window.location.href='account.html'">
+Get Started
+</button>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnova Roadmap</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top,#2b1d55,#0b071a);
+color:white;
+}
+
+.card{
+width:850px;
+padding:60px;
+border-radius:30px;
+background: rgba(255,255,255,0.05);
+backdrop-filter: blur(18px);
+box-shadow:0 0 70px rgba(124,74,255,0.4);
+text-align:center;
+max-height:85vh;
+overflow:auto;
+}
+
+h1{
+margin-bottom:20px;
+color:#caa8ff;
+}
+
+.section{
+margin-top:18px;
+padding:18px;
+border-radius:14px;
+background:#1b1440;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+text-align:left;
+}
+
+.section .text{
+flex:1;
+line-height:1.7;
+}
+
+.btn{
+padding:8px 16px;
+border-radius:10px;
+background:linear-gradient(145deg,#a64dff,#6b3cff);
+color:white;
+text-decoration:none;
+font-size:13px;
+white-space:nowrap;
+}
+
+.btn:hover{
+box-shadow:0 0 12px #a64dff;
+}
+
+/* DASHBOARD BUTTON */
+.dashboard-btn{
+position:fixed;
+bottom:25px;
+right:25px;
+padding:12px 22px;
+border-radius:14px;
+background:linear-gradient(145deg,#ff7b54,#ff4d4d);
+color:white;
+text-decoration:none;
+font-size:14px;
+box-shadow:0 0 20px rgba(255,80,80,0.6);
+z-index:999;
+}
+
+.dashboard-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px rgba(255,80,80,0.9);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🤖 Learnova Career Roadmap</h1>
+<p id="branchName"></p>
+
+<div id="content"></div>
+
+</div>
+
+<!-- DASHBOARD BUTTON -->
+<a href="dashboard.html" class="dashboard-btn">⬅ Go to Dashboard</a>
+
+<script>
+
+const branch = localStorage.getItem("branch") || "cse";
+document.getElementById("branchName").innerText =
+"Your Selected Branch: " + branch.toUpperCase();
+
+const data={
+
+cse:`
+<div class="section">
+<div class="text"><b>📘 Skills to Learn</b><br>
+Programming, DSA, Web Dev, DBMS, OS</div>
+<a href="cseskill.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>💼 Career Options</b><br>
+Software Developer, Full Stack Engineer, App Developer</div>
+<a href="csecar.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>🚀 Benefits</b><br>
+High salary, remote jobs, startup opportunities</div>
+<a href="cseb.html" class="btn">Get Started</a>
+</div>
+`,
+
+aiml:`
+<div class="section">
+<div class="text"><b>📘 Skills to Learn</b><br>
+Python, ML, Deep Learning, NLP</div>
+<a href="aimlc.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>💼 Career Options</b><br>
+AI Engineer, ML Engineer, Robotics Engineer</div>
+<a href="aimlco.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>🚀 Benefits</b><br>
+Future career, global demand, innovation field</div>
+<a href="aimlb.html" class="btn">Get Started</a>
+</div>
+`,
+
+aids:`
+<div class="section">
+<div class="text"><b>📘 Skills to Learn</b><br>
+Statistics, Python, Data Analysis, Visualization</div>
+<a href="aidsskill.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>💼 Career Options</b><br>
+Data Scientist, Analyst, BI Engineer</div>
+<a href="aidscar.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>🚀 Benefits</b><br>
+Business demand, analytics careers, decision roles</div>
+<a href="aidsb.html" class="btn">Get Started</a>
+</div>
+`,
+
+ece:`
+<div class="section">
+<div class="text"><b>📘 Skills to Learn</b><br>
+Embedded Systems, VLSI, Communication, Electronics</div>
+<a href="eceskill.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>💼 Career Options</b><br>
+Embedded Engineer, Telecom Engineer, Hardware Designer</div>
+<a href="ececar.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>🚀 Benefits</b><br>
+Core + software flexibility, hardware innovation</div>
+<a href="eceb.html" class="btn">Get Started</a>
+</div>
+`,
+
+it:`
+<div class="section">
+<div class="text"><b>📘 Skills to Learn</b><br>
+Networking, Cloud, Security, Databases</div>
+<a href="itskill.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>💼 Career Options</b><br>
+Cloud Engineer, Security Analyst, Network Engineer</div>
+<a href="itcar.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>🚀 Benefits</b><br>
+Global IT demand, job security, infra roles</div>
+<a href="itb.html" class="btn">Get Started</a>
+</div>
+`,
+
+civil:`
+<div class="section">
+<div class="text"><b>📘 Skills to Learn</b><br>
+Structural Design, AutoCAD, Surveying</div>
+<a href="civilskill.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>💼 Career Options</b><br>
+Site Engineer, Structural Engineer, Planner</div>
+<a href="civilcar.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>🚀 Benefits</b><br>
+Real world impact, infrastructure development</div>
+<a href="civilb.html" class="btn">Get Started</a>
+</div>
+`,
+
+mech:`
+<div class="section">
+<div class="text"><b>📘 Skills to Learn</b><br>
+CAD, Thermodynamics, Manufacturing</div>
+<a href="mechskill.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>💼 Career Options</b><br>
+Design Engineer, Production Engineer, Automotive</div>
+<a href="mechcar.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>🚀 Benefits</b><br>
+Core engineering, manufacturing demand</div>
+<a href="mechb.html" class="btn">Get Started</a>
+</div>
+`,
+
+eee:`
+<div class="section">
+<div class="text"><b>📘 Skills to Learn</b><br>
+Power Systems, Machines, Control Systems</div>
+<a href="eeeskill.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>💼 Career Options</b><br>
+Electrical Engineer, Power Engineer, Automation</div>
+<a href="eeecar.html" class="btn">Get Started</a>
+</div>
+
+<div class="section">
+<div class="text"><b>🚀 Benefits</b><br>
+Energy sector jobs, govt opportunities</div>
+<a href="eeeb.html" class="btn">Get Started</a>
+</div>
+`
+};
+
+document.getElementById("content").innerHTML=data[branch];
+
+</script>
+
+</body>
+</html>
